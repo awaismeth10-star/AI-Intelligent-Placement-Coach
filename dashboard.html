@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Dashboard | Placement Coach AI{% endblock %}{% block content %}
+<div class="app-layout"><aside class="sidebar"><div class="side-user"><div class="user-avatar">{{ current_user.name[:1]|upper }}</div><div><b>{{ current_user.name }}</b><small>{{ current_user.branch or 'Student' }} · {{ current_user.semester or 'Learner' }}</small></div></div><a class="side-link active" href="{{ url_for('dashboard') }}">▦ Overview</a><a class="side-link" href="{{ url_for('resumes') }}">▤ My resumes</a><a class="side-link" href="{{ url_for('resume_new') }}">✦ AI Resume Maker</a><a class="side-link" href="{{ url_for('practice') }}">⌁ Practice test</a><a class="side-link" href="{{ url_for('profile') }}">◎ My profile</a><a class="side-link" href="{{ url_for('features') }}">◈ All features</a><div class="side-bottom"><a class="side-link" href="{{ url_for('logout') }}">↪ Logout</a></div></aside>
+<section class="workspace">
+<div class="college-project-banner">
+  <img src="{{ url_for('static',filename='images/gndec-emblem.jpg') }}" alt="GNDEC Bidar emblem">
+  <div class="college-project-copy">
+    <div class="college-name">GURU NANAK DEV ENGINEERING COLLEGE, BIDAR</div>
+    <div class="college-dept">DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING</div>
+    <div class="project-name">AI INTELLIGENT PLACEMENT COACH</div>
+    <div class="project-guide">Project Guide: Dr. Dhanajay M</div>
+  </div>
+</div>
+<div class="team-strip">
+  <div><b>PROJECT TEAM</b><span>Radhika · 3GN24CS10</span></div>
+  <div><b> </b><span>Nikita · 3GN24CS090</span></div>
+  <div><b> </b><span>Mohammed Awais · 3GN24CS071</span></div>
+  <div><b> </b><span>Mohammed Izaan Chanda · 3GN24CS075</span></div>
+</div>
+<div class="dash-top"><div><div class="eyebrow">STUDENT WORKSPACE</div><h1>Hey, {{ current_user.name.split()[0] }} <span>✦</span></h1><p class="muted">A little progress every day adds up. Here's your demo overview.</p></div><a class="btn btn-primary" href="{{ url_for('resume_new') }}">＋ New resume</a></div>
+<div class="metric-grid"><div class="metric-card"><span>Saved resumes</span><b>{{ stats.resumes }}</b><small>Across your target roles</small><i class="metric-symbol purple">▤</i></div><div class="metric-card"><span>Practice sessions</span><b>{{ stats.tests }}</b><small>Illustrative demo metric</small><i class="metric-symbol blue">⌁</i></div><div class="metric-card"><span>Readiness score</span><b>{{ stats.readiness }}<small>%</small></b><small>Sample dashboard score</small><i class="metric-symbol teal">◉</i></div><div class="metric-card"><span>Learning streak</span><b>{{ stats.streak }}<small> days</small></b><small>Demo progress indicator</small><i class="metric-symbol gold">✧</i></div></div>
+<div class="dash-grid"><div class="panel"><div class="panel-head"><div><h3>Your resume library</h3><p>Saved versions connected to your account</p></div><a href="{{ url_for('resumes') }}" class="text-link">View all →</a></div>{% for r in resumes[:4] %}<a class="resume-row" href="{{ url_for('resume_view',resume_id=r.id) }}"><div class="doc-icon">▤</div><div class="resume-row-main"><b>{{ r.title }}</b><small>{{ r.role }} · Updated {{ r.updated_at }}</small></div><span class="status-pill">Saved</span><span>→</span></a>{% else %}<div class="empty-state">No resumes yet. Create your first one.</div>{% endfor %}<a class="btn btn-soft btn-block" href="{{ url_for('resume_new') }}">＋ Create another resume</a></div>
+<div class="panel recommendation"><div class="panel-head"><div><span class="tag">SMART NEXT STEPS</span><h3>Your preparation plan</h3></div><span class="sparkle">✦</span></div><div class="recommend-item"><span>01</span><div><b>Refresh your professional summary</b><small>Make it specific to your target role.</small></div></div><div class="recommend-item"><span>02</span><div><b>Practice aptitude fundamentals</b><small>Try the quick 5-question assessment.</small></div></div><div class="recommend-item"><span>03</span><div><b>Prepare two project explanations</b><small>Use problem, action and result.</small></div></div><a class="btn btn-primary btn-block" href="{{ url_for('practice') }}">Start a practice test →</a></div></div>
+<div class="panel activity-panel"><div class="panel-head"><div><h3>Recent activity</h3><p>Your saved actions on this account</p></div></div>{% for a in activities %}<div class="activity-row"><span class="activity-dot"></span><div><b>{{ a.label }}</b><small>{{ a.detail }} · {{ a.created_at }}</small></div></div>{% else %}<p class="muted">Your activity will appear here.</p>{% endfor %}</div>
+</section></div>{% endblock %}

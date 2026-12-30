@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Placement Coach AI{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<script defer src="{{ url_for('static',filename='js/app.js') }}"></script>
+</head><body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar"><a class="brand" href="{{ url_for('home') }}"><span class="brand-icon">✦</span><span>Placement<span class="brand-accent">Coach</span><small>AI CAREER COMPANION</small></span></a>
+<nav class="main-nav"><a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('features') }}">Features</a><a href="{{ url_for('how_to_use') }}">How to use</a><a href="{{ url_for('benefits') }}">Benefits</a></nav>
+<div class="nav-actions">{% if current_user %}<a class="nav-link" href="{{ url_for('dashboard') }}">Workspace</a><a class="btn btn-small btn-outline" href="{{ url_for('logout') }}">Logout</a>{% else %}<a class="nav-link" href="{{ url_for('login') }}">Login</a><a class="btn btn-small btn-primary" href="{{ url_for('register') }}">Create account</a>{% endif %}</div>
+</header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<div class="site-chat" id="siteChat">
+  <button class="chat-launch" id="chatLaunch" type="button" aria-label="Open website assistant">✦ <span>Ask Placement Coach</span></button>
+  <section class="chat-panel" id="chatPanel" hidden aria-label="Placement Coach website assistant">
+    <header><div><b>Placement Coach Assistant</b><small>Website help · instant answers</small></div><button id="chatClose" type="button" aria-label="Close chat">×</button></header>
+    <div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Hi! I can explain the website, account registration, resume maker and practice test. What would you like to know?</div></div>
+    <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Ask about this website..." aria-label="Ask a question"><button type="submit">Send</button></form>
+    <small class="chat-note">Demo assistant: answers from built-in website information, not a live AI service.</small>
+  </section>
+</div>
+<footer class="footer"><div class="brand"><span class="brand-icon">✦</span> Placement<span class="brand-accent">Coach AI</span></div><span>Learn smarter. Prepare better. Move forward.</span><span>© {{ year }} Student demo platform</span></footer>
+</body></html>
